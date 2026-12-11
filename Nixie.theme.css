@@ -333,6 +333,54 @@ nav[class*="guilds"] [class*="guildSeparator"] {
     background-color: var(--nix-line) !important;
 }
 
+nav[class*="guilds"] [class*="circleIconButton"],
+nav[class*="guilds"] [data-list-item-id="guildsnav___home"] [class*="childWrapper"] {
+    background: var(--nix-bg-3) !important;
+    color: var(--nix-text-muted) !important;
+    border-radius: var(--nix-server-radius) !important;
+}
+nav[class*="guilds"] [class*="circleIconButton"] svg {
+    color: inherit !important;
+}
+nav[class*="guilds"] [class*="circleIconButton"]:hover,
+nav[class*="guilds"] [data-list-item-id="guildsnav___home"]:hover [class*="childWrapper"] {
+    background: var(--nix-bg-4) !important;
+    color: var(--nix-text-strong) !important;
+}
+nav[class*="guilds"] [class*="circleIconButton"][class*="selected"],
+nav[class*="guilds"] [class*="selected"] [class*="circleIconButton"],
+nav[class*="guilds"] [class*="selected"] [data-list-item-id="guildsnav___home"] [class*="childWrapper"],
+nav[class*="guilds"] [data-list-item-id="guildsnav___home"][class*="selected"] [class*="childWrapper"],
+nav[class*="guilds"] [data-list-item-id="guildsnav___home"][aria-selected="true"] [class*="childWrapper"] {
+    background: var(--nix-accent-strong) !important;
+    color: var(--nix-on-fill) !important;
+}
+
+/* Friends tabs */
+[class*="topPill"] [role="tab"] {
+    border-radius: var(--nix-radius) !important;
+    color: var(--nix-text-muted) !important;
+}
+[class*="topPill"] [role="tab"]:hover {
+    background-color: var(--nix-hover) !important;
+    color: var(--nix-text) !important;
+}
+[class*="topPill"] [role="tab"][aria-selected="true"] {
+    background-color: var(--nix-bg-3) !important;
+    color: var(--nix-text-strong) !important;
+}
+[class*="topPill"] [class*="addFriend"] {
+    background-color: var(--nix-primary) !important;
+    color: var(--nix-on-fill) !important;
+}
+[class*="topPill"] [class*="addFriend"]:hover {
+    background-color: var(--nix-primary-hover) !important;
+}
+[class*="topPill"] [class*="addFriend"][aria-selected="true"] {
+    background-color: rgb(var(--nix-accent-rgb) / 0.16) !important;
+    color: var(--nix-accent-soft) !important;
+}
+
 /* Channel list */
 [class^="sidebar_"],
 [class*=" sidebar_"] {
