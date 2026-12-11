@@ -1,0 +1,48 @@
+# Nixie
+
+A quiet graphite dark theme for [Equicord](https://github.com/Equicord/Equicord) and Vencord. Violet for selection, amber for mentions, red for danger.
+
+## Install
+
+### Online (updates automatically)
+
+1. Open **Settings → Themes → Online Themes**.
+2. Paste this link and save:
+
+   ```
+   https://raw.githubusercontent.com/57r-dev/Nixie/main/Nixie.theme.css
+   ```
+
+### Local file
+
+1. Download [`Nixie.theme.css`](Nixie.theme.css).
+2. Open **Settings → Themes → Local Themes → Open Themes Folder** and drop the file in.
+3. Turn on **Nixie** in the list.
+
+Use Discord's **Dark**, **Onyx** or **Midnight** appearance. Light mode isn't styled.
+
+## Customize
+
+Override any variable in **Settings → Themes → Edit QuickCSS**:
+
+```css
+:root {
+    --nix-accent: #3b82f6;
+    --nix-accent-strong: #2563eb;
+    --nix-accent-soft: #93c5fd;
+    --nix-accent-rgb: 59 130 246;
+    --nix-server-radius: 50%;
+}
+```
+
+| Variable | Default | What it changes |
+|---|---|---|
+| `--nix-bg-0` … `--nix-bg-4` | `#0b0b0e` … `#383840` | Backgrounds, darkest to lightest |
+| `--nix-text`, `--nix-text-muted` | `#e6e6ea`, `#9d9da6` | Text |
+| `--nix-accent` (+ `-strong`, `-soft`, `-rgb`) | `#957ee5` | Selection, focus, toggles |
+| `--nix-mention` | `#e7af5c` | Mention badges and highlights |
+| `--nix-danger` | `#e08381` | Danger text and buttons |
+| `--nix-radius` | `8px` | Buttons, inputs, list items |
+| `--nix-server-radius` | `12px` | Server icons (`50%` for circles) |
+| `--nix-font` | Inter, then Segoe UI | Font (Inter is used if installed) |
+| `--nix-diamond` | `1` | `0` hides the selection diamond |

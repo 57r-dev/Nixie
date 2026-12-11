@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.vscode/
+.idea/
+*.swp
+*~
+node_modules/
+dist/
+*.log
+*.tmp
+.cache/
+.env
+.env.*
+.claude/

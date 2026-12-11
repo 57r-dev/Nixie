@@ -1,0 +1,762 @@
+/**
+ * @name Nixie
+ * @author 57r-dev
+ * @description Quiet graphite dark theme. Violet for selection, amber for mentions, red for danger.
+ * @version 1.0.0
+ * @source https://github.com/57r-dev/Nixie
+ */
+
+/* Customize */
+:root {
+    /* Surfaces, darkest to lightest */
+    --nix-bg-0: #0b0b0e;
+    --nix-bg-1: #111115;
+    --nix-bg-2: #17171c;
+    --nix-bg-3: #212128;
+    --nix-bg-4: #383840;
+    --nix-line: rgb(255 255 255 / 0.08);
+    --nix-hover: rgb(255 255 255 / 0.04);
+    --nix-active: rgb(255 255 255 / 0.07);
+
+    /* Text */
+    --nix-text: #e6e6ea;
+    --nix-text-strong: #fafafc;
+    --nix-text-muted: #9d9da6;
+    --nix-text-faint: #8b8b93;
+    --nix-text-disabled: #525259;
+    --nix-link: #a4beef;
+    --nix-on-fill: #ffffff;
+
+    /* Accent (keep --nix-accent-rgb in sync) */
+    --nix-accent: #957ee5;
+    --nix-accent-strong: #7557c9;
+    --nix-accent-soft: #c8bef8;
+    --nix-accent-rgb: 149 126 229;
+
+    /* Primary button */
+    --nix-primary: #f1f1f6;
+    --nix-primary-hover: #fdfdff;
+    --nix-primary-active: #d7d7dd;
+
+    /* States */
+    --nix-mention: #e7af5c;
+    --nix-mention-rgb: 231 175 92;
+    --nix-warning: #e7af5c;
+    --nix-danger: #e08381;
+    --nix-danger-rgb: 224 131 129;
+    --nix-danger-bright: #f2a7a4;
+    --nix-danger-strong: #b14a4b;
+    --nix-danger-hover: #9c3f40;
+    --nix-danger-active: #863637;
+    --nix-success: #76c199;
+    --nix-success-strong: #327957;
+    --nix-success-hover: #27694a;
+
+    /* Shape and type */
+    --nix-radius-sm: 4px;
+    --nix-radius: 8px;
+    --nix-radius-lg: 12px;
+    --nix-radius-xl: 16px;
+    --nix-server-radius: 12px;
+    --nix-font: "Inter", "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --nix-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+    --nix-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --nix-diamond: 1; /* 0 hides the selection diamond */
+}
+
+/* Discord variables */
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.visual-refresh.theme-dark,
+.visual-refresh .theme-dark,
+.visual-refresh .theme-darker,
+.visual-refresh .theme-midnight {
+    --background-primary: var(--nix-bg-1);
+    --background-secondary: var(--nix-bg-2);
+    --background-secondary-alt: var(--nix-bg-2);
+    --background-tertiary: var(--nix-bg-0);
+    --background-accent: var(--nix-bg-4);
+    --background-floating: var(--nix-bg-2);
+    --background-nested-floating: var(--nix-bg-3);
+    --background-mobile-primary: var(--nix-bg-1);
+    --background-mobile-secondary: var(--nix-bg-2);
+    --channeltextarea-background: var(--nix-bg-3);
+    --chat-background: var(--nix-bg-1);
+    --modal-background: var(--nix-bg-2);
+    --modal-footer-background: var(--nix-bg-2);
+    --home-background: var(--nix-bg-1);
+    --deprecated-card-bg: var(--nix-bg-3);
+    --deprecated-card-editable-bg: var(--nix-bg-3);
+    --deprecated-store-bg: var(--nix-bg-1);
+    --input-background: var(--nix-bg-3);
+    --activity-card-background: var(--nix-bg-3);
+
+    --app-frame-background: var(--nix-bg-0);
+    --background-base-lowest: var(--nix-bg-0);
+    --background-base-lower: var(--nix-bg-1);
+    --background-base-low: var(--nix-bg-2);
+    --background-surface-high: var(--nix-bg-2);
+    --background-surface-higher: var(--nix-bg-3);
+    --background-surface-highest: var(--nix-bg-3);
+    --chat-background-default: var(--nix-bg-1);
+    --bg-base-primary: var(--nix-bg-1);
+    --bg-base-secondary: var(--nix-bg-2);
+    --bg-base-tertiary: var(--nix-bg-0);
+    --bg-surface-raised: var(--nix-bg-2);
+    --bg-surface-overlay: var(--nix-bg-2);
+    --bg-mod-faint: var(--nix-hover);
+    --bg-mod-subtle: var(--nix-hover);
+    --bg-mod-strong: var(--nix-active);
+    --background-mod-subtle: var(--nix-hover);
+    --background-mod-normal: var(--nix-active);
+    --background-mod-strong: rgb(255 255 255 / 0.1);
+    --background-modifier-hover: var(--nix-hover);
+    --background-modifier-active: var(--nix-active);
+    --background-modifier-selected: var(--nix-active);
+    --background-modifier-accent: var(--nix-line);
+
+    --border-faint: var(--nix-line);
+    --border-subtle: var(--nix-line);
+    --border-normal: rgb(255 255 255 / 0.1);
+    --border-strong: rgb(255 255 255 / 0.16);
+
+    --text-normal: var(--nix-text);
+    --text-default: var(--nix-text);
+    --text-primary: var(--nix-text);
+    --text-secondary: var(--nix-text-muted);
+    --text-tertiary: var(--nix-text-muted);
+    --text-muted: var(--nix-text-muted);
+    --text-strong: var(--nix-text-strong);
+    --text-link: var(--nix-link);
+    --text-positive: var(--nix-success);
+    --text-warning: var(--nix-warning);
+    --text-danger: var(--nix-danger);
+    --text-feedback-critical: var(--nix-danger);
+    --header-primary: var(--nix-text-strong);
+    --header-secondary: var(--nix-text-muted);
+    --channels-default: var(--nix-text-muted);
+    --channel-icon: var(--nix-text-muted);
+    --interactive-normal: var(--nix-text-muted);
+    --interactive-hover: var(--nix-text);
+    --interactive-active: var(--nix-text-strong);
+    --interactive-muted: var(--nix-text-disabled);
+    --icon-default: var(--nix-text-muted);
+    --icon-strong: var(--nix-text-strong);
+    --icon-muted: var(--nix-text-faint);
+
+    --brand-500: var(--nix-accent);
+    --brand-560: var(--nix-accent-strong);
+    --brand-600: var(--nix-accent-strong);
+    --brand-experiment: var(--nix-accent);
+    --brand-experiment-500: var(--nix-accent);
+    --brand-experiment-560: var(--nix-accent-strong);
+    --brand-experiment-600: var(--nix-accent-strong);
+    --text-brand: var(--nix-accent-soft);
+    --focus-primary: var(--nix-accent-soft);
+
+    --button-filled-brand-background: var(--nix-primary);
+    --button-filled-brand-background-hover: var(--nix-primary-hover);
+    --button-filled-brand-background-active: var(--nix-primary-active);
+    --button-filled-brand-text: var(--nix-bg-0);
+    --control-brand-foreground: var(--nix-accent-soft);
+    --control-brand-foreground-new: var(--nix-accent-soft);
+    --control-primary-background-default: var(--nix-primary);
+    --control-primary-background-hover: var(--nix-primary-hover);
+    --control-primary-background-active: var(--nix-primary-active);
+    --control-primary-text-default: var(--nix-bg-0);
+    --control-primary-text-hover: var(--nix-bg-0);
+    --control-primary-text-active: var(--nix-bg-0);
+    --control-secondary-background-default: var(--nix-bg-3);
+    --control-secondary-background-hover: var(--nix-bg-4);
+    --control-secondary-background-active: var(--nix-bg-4);
+    --control-secondary-text-default: var(--nix-text);
+    --button-secondary-background: var(--nix-bg-3);
+    --button-secondary-background-hover: var(--nix-bg-4);
+    --button-secondary-background-active: var(--nix-bg-4);
+    --button-danger-background: var(--nix-danger-strong);
+    --button-danger-background-hover: var(--nix-danger-hover);
+    --button-danger-background-active: var(--nix-danger-active);
+    --button-outline-danger-text: var(--nix-danger);
+    --button-outline-danger-border: var(--nix-danger);
+    --control-critical-primary-background-default: var(--nix-danger-strong);
+    --control-critical-primary-background-hover: var(--nix-danger-hover);
+    --control-critical-primary-background-active: var(--nix-danger-active);
+    --button-positive-background: var(--nix-success-strong);
+    --button-positive-background-hover: var(--nix-success-hover);
+
+    --status-danger: var(--nix-danger-strong);
+    --status-danger-background: var(--nix-danger-strong);
+    --status-danger-text: var(--nix-on-fill);
+    --status-warning: var(--nix-warning);
+    --status-positive: var(--nix-success);
+    --status-positive-background: var(--nix-success-strong);
+    --info-danger-foreground: var(--nix-danger);
+    --info-warning-foreground: var(--nix-warning);
+    --info-positive-foreground: var(--nix-success);
+
+    --background-mentioned: rgb(var(--nix-mention-rgb) / 0.08);
+    --background-mentioned-hover: rgb(var(--nix-mention-rgb) / 0.12);
+    --background-message-highlight: rgb(var(--nix-accent-rgb) / 0.08);
+    --background-message-highlight-hover: rgb(var(--nix-accent-rgb) / 0.12);
+    --background-message-hover: rgb(255 255 255 / 0.025);
+    --mention-foreground: var(--nix-accent-soft);
+    --mention-background: rgb(var(--nix-accent-rgb) / 0.18);
+    --info-help-background: rgb(var(--nix-accent-rgb) / 0.1);
+
+    --scrollbar-thin-thumb: rgb(255 255 255 / 0.16);
+    --scrollbar-thin-track: transparent;
+    --scrollbar-auto-thumb: rgb(255 255 255 / 0.16);
+    --scrollbar-auto-track: transparent;
+    --scrollbar-auto-scrollbar-color-thumb: rgb(255 255 255 / 0.16);
+    --scrollbar-auto-scrollbar-color-track: transparent;
+
+    --radius-xs: var(--nix-radius-sm);
+    --radius-sm: var(--nix-radius-sm);
+    --radius-md: var(--nix-radius);
+    --radius-lg: var(--nix-radius-lg);
+    --font-primary: var(--nix-font);
+    --font-display: var(--nix-font);
+    --font-headline: var(--nix-font);
+    --font-code: var(--nix-font-mono);
+
+    --elevation-low: 0 1px 0 rgb(0 0 0 / 0.2);
+    --elevation-medium: 0 4px 12px rgb(0 0 0 / 0.3);
+    --elevation-high: 0 12px 32px rgb(0 0 0 / 0.45);
+    --shadow-border: 0 0 0 1px var(--nix-line);
+}
+
+/* Base */
+body,
+button,
+input,
+select,
+textarea {
+    font-family: var(--nix-font);
+    font-feature-settings: "cv11", "ss01";
+}
+
+code,
+pre,
+[class*="markup"] code {
+    font-family: var(--nix-font-mono) !important;
+}
+
+::selection {
+    background: rgb(var(--nix-accent-rgb) / 0.4);
+}
+
+:focus-visible {
+    outline-color: var(--nix-accent-soft) !important;
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner,
+[class*="scroller"]::-webkit-scrollbar-track {
+    background: transparent !important;
+    border: none !important;
+}
+::-webkit-scrollbar-thumb,
+[class*="scroller"]::-webkit-scrollbar-thumb {
+    background-color: rgb(255 255 255 / 0.16) !important;
+    background-clip: padding-box !important;
+    border: 4px solid transparent !important;
+    border-radius: 999px !important;
+    min-height: 40px;
+}
+::-webkit-scrollbar-thumb:hover,
+[class*="scroller"]::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(255 255 255 / 0.3) !important;
+    border-width: 3px !important;
+}
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+/* Server list */
+nav[aria-label="Servers sidebar"],
+nav[class*="guilds"] {
+    background: var(--nix-bg-0) !important;
+}
+
+nav[class*="guilds"] svg foreignObject {
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+nav[class*="guilds"] foreignObject > *,
+nav[class*="guilds"] [data-list-item-id^="guildsnav___"],
+nav[class*="guilds"] [data-list-item-id^="guildsnav___"] > *,
+nav[class*="guilds"] [class*="listItem"] [class*="wrapper"]:not([class*="pill"]),
+nav[class*="guilds"] [class*="listItem"] [class*="childWrapper"],
+nav[class*="guilds"] [class*="listItem"] [class*="icon"],
+nav[class*="guilds"] [class*="listItem"] img,
+nav[class*="guilds"] [class*="blobContainer"] [class*="icon"],
+nav[class*="guilds"] [class*="blobContainer"] [class*="childWrapper"],
+nav[class*="guilds"] [class*="blobContainer"] img,
+nav[class*="guilds"] [class*="folderIconWrapper"] {
+    border-radius: var(--nix-server-radius) !important;
+    transition: background-color 150ms var(--nix-ease);
+}
+nav[class*="guilds"] foreignObject > *,
+nav[class*="guilds"] [class*="childWrapper"],
+nav[class*="guilds"] [class*="listItem"] img,
+nav[class*="guilds"] [class*="folderIconWrapper"] {
+    overflow: hidden;
+}
+nav[class*="guilds"] [class*="expandedFolderBackground"] {
+    border-radius: min(var(--nix-server-radius), 24px) !important;
+    transition: background-color 150ms var(--nix-ease);
+}
+nav[class*="guilds"] [class*="childWrapper"] {
+    background-color: var(--nix-bg-3);
+    color: var(--nix-text);
+}
+nav[class*="guilds"] [class*="selected"] [class*="childWrapper"],
+nav[class*="guilds"] [class*="blobContainer"]:hover [class*="childWrapper"] {
+    background-color: var(--nix-bg-4) !important;
+}
+
+nav[class*="guilds"] [class*="pill"] [class*="item"] {
+    background-color: var(--nix-text-strong) !important;
+    border-radius: 0 4px 4px 0;
+}
+
+nav[class*="guilds"] [class*="guildSeparator"] {
+    background-color: var(--nix-line) !important;
+}
+
+/* Channel list */
+[class^="sidebar_"],
+[class*=" sidebar_"] {
+    background: var(--nix-bg-2);
+}
+:is([class^="sidebar_"], [class*=" sidebar_"]) header[class*="header"] {
+    box-shadow: inset 0 -1px 0 var(--nix-line) !important;
+}
+
+[class*="containerDefault"] h3[class*="name"],
+[class*="containerDefault"] [class*="overflow"] h3 {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--nix-text-muted);
+}
+
+li[class*="containerDefault"] [class*="link"] {
+    border-radius: var(--nix-radius) !important;
+    transition: background-color 150ms var(--nix-ease), color 150ms var(--nix-ease);
+}
+
+li[class*="containerDefault"] [class*="modeSelected"] [class*="link"] {
+    background-color: var(--nix-active) !important;
+    position: relative;
+}
+li[class*="containerDefault"] [class*="modeSelected"] [class*="link"]::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    transform: rotate(45deg);
+    background: var(--nix-accent);
+    opacity: var(--nix-diamond);
+    pointer-events: none;
+}
+li[class*="containerDefault"] [class*="modeSelected"]:hover [class*="link"]::after {
+    opacity: 0;
+}
+
+li[class*="containerDefault"] [class*="modeUnread"] [class*="name"] {
+    color: var(--nix-text-strong) !important;
+    font-weight: 600;
+}
+li[class*="containerDefault"] [class*="unread"]:not([class*="modeUnread"]) {
+    background-color: var(--nix-text-strong) !important;
+}
+
+li[class*="containerDefault"] [class*="modeMuted"] [class*="name"] {
+    color: var(--interactive-muted) !important;
+}
+
+/* Mention badges */
+[class*="numberBadge"],
+[class*="mentionsBadge"] [class*="badge"],
+[class*="lowerBadge"] [class*="numberBadge"] {
+    background-color: var(--nix-mention) !important;
+    color: var(--nix-bg-0) !important;
+    font-weight: 600;
+}
+[class*="lowerBadge"] [class*="numberBadge"] {
+    box-shadow: 0 0 0 3px var(--nix-bg-0);
+}
+
+/* Chat */
+main[class*="chatContent"],
+[class*="chatContent"],
+[class*="chat"] > [class*="content"] {
+    background: var(--nix-bg-1) !important;
+}
+
+section[class*="title"][aria-label],
+[class*="chat"] section[class*="title"] {
+    background: var(--nix-bg-1) !important;
+    box-shadow: inset 0 -1px 0 var(--nix-line) !important;
+}
+
+[class*="mentioned"][class*="message"] {
+    background-color: rgb(var(--nix-mention-rgb) / 0.08) !important;
+}
+[class*="mentioned"][class*="message"]:hover {
+    background-color: rgb(var(--nix-mention-rgb) / 0.12) !important;
+}
+[class*="mentioned"][class*="message"]::before {
+    background-color: var(--nix-mention) !important;
+}
+
+[class*="mention"][class*="wrapper"][role="button"],
+span[class*="mention"][class*="interactive"] {
+    border-radius: var(--nix-radius-sm) !important;
+}
+
+[class*="timestamp"] time,
+[class*="timestamp"] {
+    color: var(--nix-text-muted);
+}
+[class*="divider"][class*="isUnread"],
+[class*="divider"][class*="hasContent"][class*="isUnread"] {
+    border-color: var(--nix-danger) !important;
+}
+[class*="isUnread"] [class*="unreadPill"] {
+    background-color: var(--nix-danger-strong) !important;
+    color: var(--nix-on-fill) !important;
+}
+[class*="isUnread"] [class*="unreadPillCap"] {
+    color: var(--nix-danger-strong) !important;
+}
+
+[class*="markup"] pre > code,
+[class*="codeContainer"] {
+    background: var(--nix-bg-0) !important;
+    border: 1px solid var(--nix-line) !important;
+    border-radius: var(--nix-radius) !important;
+}
+[class*="embedFull"],
+article[class*="embed"] {
+    background: var(--nix-bg-2) !important;
+    border-radius: var(--nix-radius) !important;
+}
+[class*="attachment"][class*="container"],
+[class*="wrapper"][class*="attachment"] {
+    background: var(--nix-bg-2) !important;
+    border: 1px solid var(--nix-line) !important;
+    border-radius: var(--nix-radius) !important;
+}
+
+[class*="blockquoteDivider"] {
+    background-color: var(--nix-bg-4) !important;
+}
+
+[class*="reaction"][class*="reactionInner"],
+div[class*="reaction"] {
+    border-radius: var(--nix-radius) !important;
+}
+div[class*="reaction"][class*="reactionMe"] {
+    background-color: rgb(var(--nix-accent-rgb) / 0.14) !important;
+    border-color: rgb(var(--nix-accent-rgb) / 0.5) !important;
+}
+
+[class*="channelTextArea"] [class*="scrollableContainer"],
+form [class*="channelTextArea"] > [class*="scrollableContainer"] {
+    background: var(--nix-bg-3) !important;
+    border-radius: var(--nix-radius-lg) !important;
+}
+[class*="channelTextArea"] {
+    border-radius: var(--nix-radius-lg) !important;
+}
+[class*="channelTextArea"]:focus-within {
+    box-shadow: 0 0 0 1px rgb(var(--nix-accent-rgb) / 0.6) !important;
+}
+
+[class*="typing"] {
+    background: transparent !important;
+}
+[class*="jumpToPresentBar"],
+[class*="newMessagesBar"] {
+    background-color: var(--nix-bg-3) !important;
+    color: var(--nix-text) !important;
+    border-radius: var(--nix-radius) var(--nix-radius) 0 0 !important;
+}
+
+/* Member list */
+aside[class*="membersWrap"],
+[class*="membersWrap"],
+[class*="members"][class*="thin"] {
+    background: var(--nix-bg-2) !important;
+}
+[class*="membersGroup"] h3,
+[class*="membersGroup"] {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-weight: 600;
+    color: var(--nix-text-muted);
+}
+[class*="member"][class*="container"] {
+    border-radius: var(--nix-radius) !important;
+}
+[class*="member"][class*="container"]:hover {
+    background-color: var(--nix-hover) !important;
+}
+
+/* User panel */
+section[aria-label="User area"],
+[class^="panels_"],
+[class*=" panels_"] {
+    background: var(--nix-bg-0) !important;
+    border-radius: var(--nix-radius-lg) var(--nix-radius-lg) 0 0;
+    box-shadow: inset 0 1px 0 var(--nix-line);
+}
+section[aria-label="User area"] button {
+    border-radius: var(--nix-radius) !important;
+}
+section[aria-label="User area"] button:hover {
+    background-color: var(--nix-active) !important;
+}
+section[aria-label="User area"] button[aria-checked="true"] svg,
+section[aria-label="User area"] [class*="redIcon"] {
+    color: var(--nix-danger) !important;
+}
+
+/* Modals, popouts, user profiles */
+[class*="backdrop"][style*="opacity"] {
+    background-color: rgb(0 0 0 / 0.7) !important;
+}
+[role="dialog"][class*="root"],
+[class*="modal"][class*="root"],
+[class*="userPopout"],
+[class*="userProfileOuter"],
+[class*="popout"][role="dialog"] {
+    background: var(--nix-bg-2) !important;
+    border: 1px solid var(--nix-line) !important;
+    border-radius: var(--nix-radius-xl) !important;
+    box-shadow: var(--elevation-high) !important;
+}
+[class*="modal"] [class*="footer"] {
+    background: var(--nix-bg-2) !important;
+    box-shadow: inset 0 1px 0 var(--nix-line) !important;
+}
+[class*="modal"] h1,
+[class*="modal"] h2 {
+    letter-spacing: -0.01em;
+}
+
+[class*="tooltip"][class*="tooltipPrimary"],
+[class*="tooltip"][role="tooltip"] {
+    background-color: var(--nix-bg-3) !important;
+    color: var(--nix-text) !important;
+    border: 1px solid var(--nix-line);
+    border-radius: var(--nix-radius) !important;
+    box-shadow: var(--elevation-medium) !important;
+}
+[class*="tooltipPointer"] {
+    border-top-color: var(--nix-bg-3) !important;
+}
+
+/* Context menus */
+[class*="menu"][role="menu"],
+nav[class*="menu"] {
+    background: var(--nix-bg-2) !important;
+    border: 1px solid var(--nix-line) !important;
+    border-radius: var(--nix-radius-lg) !important;
+    box-shadow: var(--elevation-high) !important;
+    padding: 6px !important;
+}
+[role="menu"] [role="menuitem"],
+[role="menu"] [role="menuitemcheckbox"],
+[role="menu"] [role="menuitemradio"] {
+    border-radius: var(--nix-radius) !important;
+    color: var(--nix-text) !important;
+    transition: background-color 120ms var(--nix-ease);
+}
+[role="menu"] [class*="focused"],
+[role="menu"] [role^="menuitem"]:active {
+    background-color: var(--nix-active) !important;
+    color: var(--nix-text-strong) !important;
+}
+[role="menu"] [class*="focused"] svg {
+    color: var(--nix-text-strong) !important;
+}
+[role="menu"] [class*="colorDanger"] {
+    color: var(--nix-danger) !important;
+}
+[role="menu"] [class*="colorDanger"][class*="focused"] {
+    background-color: rgb(var(--nix-danger-rgb) / 0.14) !important;
+    color: var(--nix-danger-bright) !important;
+}
+[role="menu"] [role="separator"],
+[role="menu"] [class*="separator"] {
+    border-color: var(--nix-line) !important;
+    background-color: var(--nix-line) !important;
+}
+
+/* Settings pages */
+[class*="standardSidebarView"] [class*="sidebarRegion"],
+[class*="standardSidebarView"] [class*="sidebarRegionScroller"] {
+    background: var(--nix-bg-2) !important;
+}
+[class*="standardSidebarView"] [class*="contentRegion"],
+[class*="standardSidebarView"] [class*="contentRegionScroller"],
+[class*="standardSidebarView"] [class*="contentColumn"] {
+    background: var(--nix-bg-1) !important;
+}
+[class*="standardSidebarView"] [class*="side"] [class*="header"] {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--nix-text-muted) !important;
+}
+[class*="standardSidebarView"] [class*="side"] [class*="item"] {
+    border-radius: var(--nix-radius) !important;
+}
+[class*="standardSidebarView"] [class*="side"] [class*="item"][class*="selected"] {
+    background-color: var(--nix-active) !important;
+    color: var(--nix-text-strong) !important;
+}
+[class*="standardSidebarView"] [class*="side"] [class*="item"][class*="selected"]::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    vertical-align: 1px;
+    transform: rotate(45deg);
+    background: var(--nix-accent);
+    opacity: var(--nix-diamond);
+}
+[class*="standardSidebarView"] [class*="side"] [class*="themed"][class*="item"]:hover {
+    background-color: var(--nix-hover) !important;
+}
+[class*="standardSidebarView"] [class*="side"] [class*="item"][class*="danger"],
+[class*="standardSidebarView"] [class*="side"] [class*="item"][class*="logout"] {
+    color: var(--nix-danger) !important;
+}
+
+[class*="card"][class*="cardPrimary"],
+[class*="vc-addon-card"],
+[class*="vc-plugins-card"] {
+    background: var(--nix-bg-2) !important;
+    border: 1px solid var(--nix-line) !important;
+    border-radius: var(--nix-radius-lg) !important;
+}
+
+/* Inputs */
+input[class*="input"],
+textarea[class*="textArea"],
+[class*="inputWrapper"] input,
+[class*="searchBar"],
+[class*="search"] [class*="searchBar"],
+[class*="select"][class*="lookFilled"],
+div[class*="select"][class*="wrapper"] [class*="select"] {
+    background-color: var(--nix-bg-3) !important;
+    border: 1px solid var(--nix-line) !important;
+    border-radius: var(--nix-radius) !important;
+    color: var(--nix-text) !important;
+    transition: border-color 150ms var(--nix-ease);
+}
+input[class*="input"]:focus,
+textarea[class*="textArea"]:focus,
+[class*="inputWrapper"] input:focus,
+[class*="searchBar"]:focus-within {
+    border-color: var(--nix-accent) !important;
+    box-shadow: none !important;
+}
+input::placeholder,
+textarea::placeholder {
+    color: var(--nix-text-muted) !important;
+}
+
+[class*="control"] [class*="container"][class*="checked"],
+div[class*="switch"][class*="checked"] {
+    background-color: var(--nix-accent-strong) !important;
+}
+
+[class*="checkbox"][class*="checked"],
+[class*="radioBar"][aria-checked="true"] [class*="radioIcon"] {
+    color: var(--nix-accent) !important;
+    border-color: var(--nix-accent) !important;
+}
+
+[class*="slider"] [class*="barFill"] {
+    background-color: var(--nix-accent) !important;
+}
+[class*="slider"] [class*="grabber"] {
+    background-color: var(--nix-text-strong) !important;
+    border: none !important;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25) !important;
+}
+
+/* Buttons */
+button[class*="button"] {
+    border-radius: var(--nix-radius) !important;
+    font-weight: 500;
+    transition: background-color 150ms var(--nix-ease), color 150ms var(--nix-ease), transform 150ms var(--nix-ease);
+}
+button[class*="button"]:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button[class*="lookFilled"][class*="colorBrand"] {
+    background-color: var(--nix-primary) !important;
+    color: var(--nix-bg-0) !important;
+}
+button[class*="lookFilled"][class*="colorBrand"]:hover {
+    background-color: var(--nix-primary-hover) !important;
+}
+button[class*="lookFilled"][class*="colorBrand"] svg {
+    color: var(--nix-bg-0) !important;
+}
+
+button[class*="lookFilled"][class*="colorPrimary"],
+button[class*="lookFilled"][class*="colorGrey"] {
+    background-color: var(--nix-bg-3) !important;
+    color: var(--nix-text) !important;
+}
+button[class*="lookFilled"][class*="colorPrimary"]:hover,
+button[class*="lookFilled"][class*="colorGrey"]:hover {
+    background-color: var(--nix-bg-4) !important;
+}
+
+button[class*="lookFilled"][class*="colorRed"] {
+    background-color: var(--nix-danger-strong) !important;
+    color: var(--nix-on-fill) !important;
+}
+button[class*="lookFilled"][class*="colorRed"]:hover {
+    background-color: var(--nix-danger-hover) !important;
+}
+button[class*="lookOutlined"][class*="colorRed"] {
+    color: var(--nix-danger) !important;
+    border-color: var(--nix-danger) !important;
+}
+
+button[class*="lookFilled"][class*="colorGreen"] {
+    background-color: var(--nix-success-strong) !important;
+    color: var(--nix-on-fill) !important;
+}
+
+button[class*="lookLink"] {
+    color: var(--nix-link) !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
