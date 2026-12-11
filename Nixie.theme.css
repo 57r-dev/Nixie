@@ -34,9 +34,9 @@
     --nix-accent-rgb: 149 126 229;
 
     /* Primary button */
-    --nix-primary: #f1f1f6;
-    --nix-primary-hover: #fdfdff;
-    --nix-primary-active: #d7d7dd;
+    --nix-primary: #7557c9;
+    --nix-primary-hover: #694db7;
+    --nix-primary-active: #5e41a9;
 
     /* States */
     --nix-mention: #e7af5c;
@@ -90,6 +90,10 @@
     --deprecated-card-editable-bg: var(--nix-bg-3);
     --deprecated-store-bg: var(--nix-bg-1);
     --input-background: var(--nix-bg-3);
+    --input-background-default: var(--nix-bg-3);
+    --input-border-default: var(--nix-line);
+    --input-border-hover: rgb(255 255 255 / 0.16);
+    --input-border-active: var(--nix-accent);
     --activity-card-background: var(--nix-bg-3);
 
     --app-frame-background: var(--nix-bg-0);
@@ -158,15 +162,15 @@
     --button-filled-brand-background: var(--nix-primary);
     --button-filled-brand-background-hover: var(--nix-primary-hover);
     --button-filled-brand-background-active: var(--nix-primary-active);
-    --button-filled-brand-text: var(--nix-bg-0);
+    --button-filled-brand-text: var(--nix-on-fill);
     --control-brand-foreground: var(--nix-accent-soft);
     --control-brand-foreground-new: var(--nix-accent-soft);
     --control-primary-background-default: var(--nix-primary);
     --control-primary-background-hover: var(--nix-primary-hover);
     --control-primary-background-active: var(--nix-primary-active);
-    --control-primary-text-default: var(--nix-bg-0);
-    --control-primary-text-hover: var(--nix-bg-0);
-    --control-primary-text-active: var(--nix-bg-0);
+    --control-primary-text-default: var(--nix-on-fill);
+    --control-primary-text-hover: var(--nix-on-fill);
+    --control-primary-text-active: var(--nix-on-fill);
     --control-secondary-background-default: var(--nix-bg-3);
     --control-secondary-background-hover: var(--nix-bg-4);
     --control-secondary-background-active: var(--nix-bg-4);
@@ -655,25 +659,9 @@ nav[class*="menu"] {
 }
 
 /* Inputs */
-input[class*="input"],
-textarea[class*="textArea"],
-[class*="inputWrapper"] input,
-[class*="searchBar"],
-[class*="search"] [class*="searchBar"],
-[class*="select"][class*="lookFilled"],
-div[class*="select"][class*="wrapper"] [class*="select"] {
-    background-color: var(--nix-bg-3) !important;
-    border: 1px solid var(--nix-line) !important;
-    border-radius: var(--nix-radius) !important;
-    color: var(--nix-text) !important;
-    transition: border-color 150ms var(--nix-ease);
-}
-input[class*="input"]:focus,
-textarea[class*="textArea"]:focus,
-[class*="inputWrapper"] input:focus,
-[class*="searchBar"]:focus-within {
-    border-color: var(--nix-accent) !important;
-    box-shadow: none !important;
+input,
+textarea {
+    color: var(--nix-text);
 }
 input::placeholder,
 textarea::placeholder {
@@ -712,13 +700,13 @@ button[class*="button"]:active:not(:disabled) {
 
 button[class*="lookFilled"][class*="colorBrand"] {
     background-color: var(--nix-primary) !important;
-    color: var(--nix-bg-0) !important;
+    color: var(--nix-on-fill) !important;
 }
 button[class*="lookFilled"][class*="colorBrand"]:hover {
     background-color: var(--nix-primary-hover) !important;
 }
 button[class*="lookFilled"][class*="colorBrand"] svg {
-    color: var(--nix-bg-0) !important;
+    color: var(--nix-on-fill) !important;
 }
 
 button[class*="lookFilled"][class*="colorPrimary"],
