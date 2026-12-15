@@ -2,7 +2,7 @@
  * @name Nixie
  * @author 57r-dev
  * @description Quiet graphite dark theme. Violet for selection, amber for mentions, red for danger.
- * @version 1.1.0
+ * @version 1.2.0
  * @source https://github.com/57r-dev/Nixie
  */
 
@@ -61,7 +61,7 @@
     --nix-font: "Inter", "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --nix-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
     --nix-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --nix-diamond: 1; /* 0 hides the selection diamond */
+    --nix-diamond: 1; /* 0 hides the settings sidebar selection diamond */
 }
 
 /* Discord variables */
@@ -145,6 +145,9 @@
     --interactive-hover: var(--nix-text);
     --interactive-active: var(--nix-text-strong);
     --interactive-muted: var(--nix-text-disabled);
+    --interactive-icon-default: var(--nix-text-muted);
+    --interactive-icon-hover: var(--nix-text);
+    --interactive-icon-active: var(--nix-text-strong);
     --icon-default: var(--nix-text-muted);
     --icon-strong: var(--nix-text-strong);
     --icon-muted: var(--nix-text-faint);
@@ -315,6 +318,38 @@ nav[class*="guilds"] [class*="expandedFolderBackground"] {
     border-radius: min(var(--nix-server-radius), 24px) !important;
     transition: background-color 150ms var(--nix-ease);
 }
+
+/* Closed folders use the configured folder color on a single glyph and tile. */
+:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) :is([class*="folderPreviewWrapper_"], [class*="folderButton_"] [class*="folderIcon_"]) {
+    --nix-folder-color: var(--custom-folder-color, var(--nix-accent));
+    background-color: color-mix(in srgb, var(--nix-folder-color) 36%, var(--nix-bg-0)) !important;
+    border-radius: var(--nix-server-radius) !important;
+}
+
+:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) [class*="folderPreviewWrapper_"]:has([class*="folderPreview_"]) {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) [class*="folderPreviewWrapper_"] [class*="folderPreview_"] {
+    display: none;
+}
+
+:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) [class*="folderPreviewWrapper_"]:has([class*="folderPreview_"])::before {
+    content: "";
+    inline-size: 20px;
+    block-size: 20px;
+    background: var(--nix-folder-color);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3h6l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+}
+
+:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) [class*="folderButton_"] [class*="folderIcon_"] svg {
+    inline-size: 20px;
+    block-size: 20px;
+}
+
 nav[class*="guilds"] [class*="childWrapper"] {
     background-color: var(--nix-bg-3);
     color: var(--nix-text);
@@ -354,6 +389,24 @@ nav[class*="guilds"] [data-list-item-id="guildsnav___home"][class*="selected"] [
 nav[class*="guilds"] [data-list-item-id="guildsnav___home"][aria-selected="true"] [class*="childWrapper"] {
     background: var(--nix-accent-strong) !important;
     color: var(--nix-on-fill) !important;
+}
+
+/* Desktop channel tabs */
+[aria-label="Channel tabs"] {
+    --control-secondary-background-default: var(--nix-bg-2);
+    --control-secondary-background-hover: var(--nix-bg-3);
+    --control-secondary-background-active: var(--nix-bg-4);
+    --border-subtle: var(--nix-line);
+    background-color: var(--nix-bg-0);
+}
+
+[aria-label="Channel tabs"] :is(button, [role="button"], [role="tab"]) {
+    border-radius: var(--nix-radius-sm);
+}
+
+[aria-label="Channel tabs"] :is([aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"]), [class*="selectedTab_"], [class*="tabSelected_"], [class*="activeTab_"], [class*="tabActive_"], :is(button, [role="button"], [role="tab"]):is([class*="selected_"], [class*="active_"])) {
+    border-radius: var(--nix-radius);
+    box-shadow: inset 0 0 0 1px rgb(var(--nix-accent-rgb) / 0.4);
 }
 
 /* Friends tabs */
@@ -399,30 +452,27 @@ nav[class*="guilds"] [data-list-item-id="guildsnav___home"][aria-selected="true"
     color: var(--nix-text-muted);
 }
 
-li[class*="containerDefault"] [class*="link"] {
+li[class*="containerDefault"] :is([class^="link_"], [class*=" link_"]) {
     border-radius: var(--nix-radius) !important;
     transition: background-color 150ms var(--nix-ease), color 150ms var(--nix-ease);
 }
 
-li[class*="containerDefault"] [class*="modeSelected"] [class*="link"] {
-    background-color: var(--nix-active) !important;
-    position: relative;
+#channels :is([class*="modeSelected_"] :is([class^="link_"], [class*=" link_"]), [class*="link_"][aria-current="page"]) {
+    background-color: rgb(var(--nix-accent-rgb) / 0.14) !important;
 }
-li[class*="containerDefault"] [class*="modeSelected"] [class*="link"]::after {
-    content: "";
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    width: 6px;
-    height: 6px;
-    margin-top: -3px;
-    transform: rotate(45deg);
-    background: var(--nix-accent);
-    opacity: var(--nix-diamond);
-    pointer-events: none;
+
+#channels [class*="linkTop_"] > [class*="children_"] {
+    flex-shrink: 0;
+    align-items: center;
+    column-gap: 4px;
 }
-li[class*="containerDefault"] [class*="modeSelected"]:hover [class*="link"]::after {
-    opacity: 0;
+
+#channels [class*="linkTop_"] > [class*="children_"] :is(button, [role="button"]) {
+    border-radius: var(--nix-radius-sm);
+}
+
+#channels [class*="linkTop_"] > [class*="children_"] :is(button, [role="button"]):hover {
+    background-color: var(--nix-active);
 }
 
 li[class*="containerDefault"] [class*="modeUnread"] [class*="name"] {
@@ -736,14 +786,9 @@ div[class*="switch"][class*="checked"] {
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25) !important;
 }
 
-/* Buttons */
-button[class*="button"] {
+/* Legacy text buttons */
+button:is([class*="lookFilled_"], [class*="lookOutlined_"], [class*="lookLink_"]) {
     border-radius: var(--nix-radius) !important;
-    font-weight: 500;
-    transition: background-color 150ms var(--nix-ease), color 150ms var(--nix-ease), transform 150ms var(--nix-ease);
-}
-button[class*="button"]:active:not(:disabled) {
-    transform: scale(0.98);
 }
 
 button[class*="lookFilled"][class*="colorBrand"] {

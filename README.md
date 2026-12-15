@@ -21,6 +21,8 @@ A quiet graphite dark theme for [Equicord](https://github.com/Equicord/Equicord)
 
 Use Discord's **Dark**, **Onyx** or **Midnight** appearance. Light mode isn't styled.
 
+Nixie styles Discord's desktop channel tabs when available. Server folders use a single icon and a tinted tile based on the color in Discord's **Folder Settings**. This appearance works through the theme alone.
+
 ## Customize
 
 Override any variable in **Settings → Themes → Edit QuickCSS**:
@@ -45,4 +47,4 @@ Override any variable in **Settings → Themes → Edit QuickCSS**:
 | `--nix-radius` | `8px` | Buttons, inputs, list items |
 | `--nix-server-radius` | `12px` | Server icons (`50%` for circles) |
 | `--nix-font` | Inter, then Segoe UI | Font (Inter is used if installed) |
-| `--nix-diamond` | `1` | `0` hides the selection diamond |
+| `--nix-diamond` | `1` | `0` hides the selection diamond in the settings sidebar |
