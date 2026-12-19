@@ -6,8 +6,8 @@ A quiet graphite dark theme for [Equicord](https://github.com/Equicord/Equicord)
 
 ### Online (updates automatically)
 
-1. Open **Settings → Themes → Online Themes**.
-2. Paste this link and save:
+1. Open **Settings → Themes** and turn on **Enable Online Themes**.
+2. Add this URL, then enable Nixie under **Installed Themes**:
 
    ```
    https://raw.githubusercontent.com/57r-dev/Nixie/main/Nixie.theme.css
@@ -18,6 +18,8 @@ A quiet graphite dark theme for [Equicord](https://github.com/Equicord/Equicord)
 1. Download [`Nixie.theme.css`](Nixie.theme.css).
 2. Open **Settings → Themes → Local Themes → Open Themes Folder** and drop the file in.
 3. Turn on **Nixie** in the list.
+
+To update a local installation, replace the existing file in the same folder and click **Load missing Themes**. The online copy updates only when **Enable Online Themes** is on and the online copy is enabled under **Installed Themes**.
 
 Use Discord's **Dark**, **Onyx** or **Midnight** appearance. Light mode isn't styled.
 

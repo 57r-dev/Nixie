@@ -2,7 +2,7 @@
  * @name Nixie
  * @author 57r-dev
  * @description Quiet graphite dark theme. Violet for selection, amber for mentions, red for danger.
- * @version 1.2.0
+ * @version 1.2.1
  * @source https://github.com/57r-dev/Nixie
  */
 
@@ -65,13 +65,9 @@
 }
 
 /* Discord variables */
-.theme-dark,
-.theme-darker,
-.theme-midnight,
-.visual-refresh.theme-dark,
-.visual-refresh .theme-dark,
-.visual-refresh .theme-darker,
-.visual-refresh .theme-midnight {
+:is(.theme-dark, .theme-darker, .theme-midnight, .visual-refresh.theme-dark,
+    .visual-refresh .theme-dark, .visual-refresh .theme-darker, .visual-refresh .theme-midnight):not(
+    :where(.theme-light, .custom-user-profile-theme, :is(.theme-light, .custom-user-profile-theme) *)) {
     --background-primary: var(--nix-bg-1);
     --background-secondary: var(--nix-bg-2);
     --background-secondary-alt: var(--nix-bg-2);
@@ -319,35 +315,36 @@ nav[class*="guilds"] [class*="expandedFolderBackground"] {
     transition: background-color 150ms var(--nix-ease);
 }
 
-/* Closed folders use the configured folder color on a single glyph and tile. */
-:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) :is([class*="folderPreviewWrapper_"], [class*="folderButton_"] [class*="folderIcon_"]) {
+/* Discord scrolls between the open glyph and the closed preview. Keep both tiles. */
+[class*="folderIconWrapper"] [class*="folderIcon"],
+[class*="folderPreviewWrapper"]:not([class*="folderDragPreview"] *) {
     --nix-folder-color: var(--custom-folder-color, var(--nix-accent));
+    color: var(--nix-folder-color);
     background-color: color-mix(in srgb, var(--nix-folder-color) 36%, var(--nix-bg-0)) !important;
     border-radius: var(--nix-server-radius) !important;
 }
 
-:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) [class*="folderPreviewWrapper_"]:has([class*="folderPreview_"]) {
-    display: grid;
-    place-items: center;
-    overflow: hidden;
+[class*="folderIconWrapper"] [class*="folderIcon"] > svg {
+    inline-size: 20px;
+    block-size: 20px;
 }
 
-:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) [class*="folderPreviewWrapper_"] [class*="folderPreview_"] {
+[class*="folderPreviewWrapper"]:not([class*="folderDragPreview"] *) {
+    display: grid;
+    place-items: center;
+}
+
+[class*="folderPreviewWrapper"]:not([class*="folderDragPreview"] *) > [class*="folderPreview"] {
     display: none;
 }
 
-:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) [class*="folderPreviewWrapper_"]:has([class*="folderPreview_"])::before {
+[class*="folderPreviewWrapper"]:not([class*="folderDragPreview"] *)::before {
     content: "";
     inline-size: 20px;
     block-size: 20px;
-    background: var(--nix-folder-color);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3h6l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    background: currentColor;
+    clip-path: path("M3 2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z");
     pointer-events: none;
-}
-
-:is(nav[class*="guilds_"], nav[aria-label="Servers sidebar"]) [class*="folderButton_"] [class*="folderIcon_"] svg {
-    inline-size: 20px;
-    block-size: 20px;
 }
 
 nav[class*="guilds"] [class*="childWrapper"] {
@@ -574,16 +571,19 @@ div[class*="reaction"][class*="reactionMe"] {
     border-color: rgb(var(--nix-accent-rgb) / 0.5) !important;
 }
 
-[class*="channelTextArea"] [class*="scrollableContainer"],
-form [class*="channelTextArea"] > [class*="scrollableContainer"] {
-    background: var(--nix-bg-3) !important;
-    border-radius: var(--nix-radius-lg) !important;
-}
-[class*="channelTextArea"] {
-    border-radius: var(--nix-radius-lg) !important;
-}
-[class*="channelTextArea"]:focus-within {
-    box-shadow: 0 0 0 1px rgb(var(--nix-accent-rgb) / 0.6) !important;
+/* Profile quick messages share the chat composer classes but use the profile palette. */
+@scope (:root) to (.theme-light, .custom-user-profile-theme, .user-profile-popout, .user-profile-modal-v2, .user-profile-sidebar, .user-profile-embed, [class*="userPopout"], [class*="userProfileOuter"]) {
+    [class*="channelTextArea"] [class*="scrollableContainer"],
+    form [class*="channelTextArea"] > [class*="scrollableContainer"] {
+        background: var(--nix-bg-3) !important;
+        border-radius: var(--nix-radius-lg) !important;
+    }
+    [class*="channelTextArea"] {
+        border-radius: var(--nix-radius-lg) !important;
+    }
+    [class*="channelTextArea"]:focus-within {
+        box-shadow: 0 0 0 1px rgb(var(--nix-accent-rgb) / 0.6) !important;
+    }
 }
 
 [class*="typing"] {
@@ -635,21 +635,19 @@ section[aria-label="User area"] [class*="redIcon"] {
     color: var(--nix-danger) !important;
 }
 
-/* Modals, popouts, user profiles */
+/* Modals and popouts */
 [class*="backdrop"][style*="opacity"] {
     background-color: rgb(0 0 0 / 0.7) !important;
 }
-[role="dialog"][class*="root"],
-[class*="modal"][class*="root"],
-[class*="userPopout"],
-[class*="userProfileOuter"],
-[class*="popout"][role="dialog"] {
+:is([role="dialog"][class*="root"], [class*="modal"][class*="root"], [class*="popout"][role="dialog"]):not(
+    :where(.theme-light, .custom-user-profile-theme, [class*="userPopout"], [class*="userProfileOuter"],
+        :is(.theme-light, .custom-user-profile-theme) *, :has(.user-profile-popout, .user-profile-modal-v2))) {
     background: var(--nix-bg-2) !important;
     border: 1px solid var(--nix-line) !important;
     border-radius: var(--nix-radius-xl) !important;
     box-shadow: var(--elevation-high) !important;
 }
-[class*="modal"] [class*="footer"] {
+[class*="modal"] [class*="footer"]:not(:where(:is(.theme-light, .custom-user-profile-theme) *)) {
     background: var(--nix-bg-2) !important;
     box-shadow: inset 0 1px 0 var(--nix-line) !important;
 }
@@ -756,13 +754,68 @@ nav[class*="menu"] {
     border-radius: var(--nix-radius-lg) !important;
 }
 
+/* Equicord's installed themes */
+.vc-settings-theme-filter-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(9.375rem, 42%));
+    height: auto;
+}
+
+.vc-settings-theme-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 12px;
+}
+
+.vc-settings-theme-grid .vc-addon-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    --border-focus: var(--nix-accent-soft);
+    --switch-background-selected-default: var(--nix-primary);
+    --switch-background-selected-hover: var(--nix-primary-hover);
+    --switch-border-selected-default: var(--nix-primary);
+    --switch-border-selected-hover: var(--nix-accent);
+}
+
+.vc-settings-theme-grid .vc-addon-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.vc-settings-theme-grid .vc-addon-card:has(.vc-switch-input:checked) {
+    background-color: color-mix(in srgb, var(--nix-accent) 9%, var(--nix-bg-2)) !important;
+    border-color: rgb(var(--nix-accent-rgb) / 0.45) !important;
+}
+
+.vc-settings-theme-grid .vc-addon-header {
+    margin: 0;
+}
+
+.vc-settings-theme-grid .vc-addon-name-author {
+    min-width: 0;
+    margin-inline-end: auto;
+}
+
+.vc-settings-theme-grid :is(.vc-settings-theme-menu-button, .vc-switch-container) {
+    flex-shrink: 0;
+}
+
+.vc-settings-theme-grid .vc-addon-note {
+    height: auto;
+    min-height: 2lh;
+    overflow-wrap: anywhere;
+}
+
+.vc-settings-theme-grid .vc-addon-footer {
+    margin-block-start: auto;
+}
+
 /* Inputs */
-input,
-textarea {
+input:where(:not(:is(.theme-light, .custom-user-profile-theme) *)),
+textarea:where(:not(:is(.theme-light, .custom-user-profile-theme) *)) {
     color: var(--nix-text);
 }
-input::placeholder,
-textarea::placeholder {
+:is(input, textarea):where(:not(:is(.theme-light, .custom-user-profile-theme) *))::placeholder {
     color: var(--nix-text-muted) !important;
 }
 
